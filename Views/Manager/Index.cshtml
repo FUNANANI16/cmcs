@@ -1,0 +1,19 @@
+﻿
+@{
+ViewData["Title"] = "Manager Dashboard";
+}
+<div class="container mt-5">
+    <h2 class=" mb-4"> Manager Dashboard </h2>
+
+    <div class=" row g-4">
+        <div class=" col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4>Claim Actions</h4>
+                <a asp-controller="Manager" asp-action="FinalApprove" class="btn btn-primary w-100">Final Approve Claims</a>
+            </div>
+        </div>
+    </div>
+    <div class="mt-4 text-end">
+        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary">Logout</a>
+    </div> 
+</div>

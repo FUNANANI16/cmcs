@@ -1,0 +1,27 @@
+﻿@{
+    ViewData["Title"] = "Lecturer Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Welcome, Lecturer</h2>
+
+    <div class="row g-4">
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4>Claim Actions</h4>
+                <a asp-controller="Claim" asp-action="Create" class="btn btn-primary w-100 mb-2">Submit Claim</a>
+                <a asp-controller="Claim" asp-action="Track" class="btn btn-success w-100">Track Claims</a>
+            </div>
+        </div>
+        <div class="col-md-6">
+            <div class="card p-4 shadow-sm">
+                <h4>Documents</h4>
+                <a asp-controller="Document" asp-action="Upload" class="btn btn-primary w-100">Upload Supporting Documents</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-4 text-end">
+        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary">Logout</a>
+    </div>
+</div>
