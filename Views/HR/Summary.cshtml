@@ -1,0 +1,33 @@
+﻿@model IEnumerable<dynamic>
+
+<div class="container mt-4">
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white">
+            <h3 class="m-0">Lecturer Payment Summary</h3>
+        </div>
+
+        <div class="card-body">
+            <table class="table table-striped table-bordered text-center">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Lecturer</th>
+                        <th>Total Claims</th>
+                        <th>Total Paid</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @foreach (var s in Model)
+                    {
+                        <tr>
+                            <td>@s.Lecturer</td>
+                            <td>@s.ClaimsCount</td>
+                            <td><strong>R @s.TotalPaid</strong></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+

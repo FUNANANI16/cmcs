@@ -10,7 +10,9 @@ namespace cmcs.Controllers
 {
     public class ClaimController : Controller
     {
-        private static List<ClaimModel> claims = new List<ClaimModel>();
+       
+        public static List<ClaimModel> claims = new List<ClaimModel>();
+
         private readonly string uploadFolder = Path.Combine(Directory.GetCurrentDirectory(), "wwwroot/uploads");
 
         public ClaimController()
@@ -19,7 +21,7 @@ namespace cmcs.Controllers
                 Directory.CreateDirectory(uploadFolder);
         }
 
-        [HttpGet]
+[HttpGet]
         public IActionResult Create() => View();
 
         [HttpPost]
@@ -35,6 +37,9 @@ namespace cmcs.Controllers
 
                 // Auto-increment Id
                 claim.Id = claims.Count > 0 ? claims.Max(c => c.Id) + 1 : 1;
+
+                // Auto-calculate TotalAmount
+                claim.TotalAmount = claim.HoursWorked * claim.HourlyRate;
 
                 // Handle file upload
                 if (document != null && document.Length > 0)
@@ -63,7 +68,6 @@ namespace cmcs.Controllers
                     claim.DocumentPath = $"/uploads/{fileName}";
                 }
 
-                claim.Status = "Pending";
                 claims.Add(claim);
                 TempData["Message"] = "Claim submitted successfully!";
                 return RedirectToAction("Track");
@@ -102,5 +106,11 @@ namespace cmcs.Controllers
 
             return RedirectToAction("Review");
         }
+        public IActionResult Index()
+        {
+            return View(claims);
+        }
+
     }
 }
+

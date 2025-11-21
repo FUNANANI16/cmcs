@@ -1,24 +1,24 @@
-﻿@{
-    ViewData["Title"] = "Lecturer Dashboard";
-}
+﻿<div class="container mt-5">
 
-<div class="container mt-5">
-    <h2 class="mb-4">Welcome, Lecturer</h2>
+    <h2 class="mb-4 fw-bold">Lecturer Dashboard</h2>
 
     <div class="row g-4">
+
         <div class="col-md-6">
-            <div class="card p-4 shadow-sm">
-                <h4>Claim Actions</h4>
-                <a asp-controller="Claim" asp-action="Create" class="btn btn-primary w-100 mb-2">Submit Claim</a>
-                <a asp-controller="Claim" asp-action="Track" class="btn btn-success w-100">Track Claims</a>
+            <div class="card p-4 shadow-lg border-0">
+                <h4 class="mb-3">Claim Actions</h4>
+                <a asp-controller="Claim" asp-action="Create" class="btn btn-primary mb-2 w-100">📝 Submit New Claim</a>
+                <a asp-controller="Claim" asp-action="Track" class="btn btn-success w-100">📊 Track My Claims</a>
             </div>
         </div>
+
         <div class="col-md-6">
-            <div class="card p-4 shadow-sm">
-                <h4>Documents</h4>
-                <a asp-controller="Document" asp-action="Upload" class="btn btn-primary w-100">Upload Supporting Documents</a>
+            <div class="card p-4 shadow-lg border-0">
+                <h4 class="mb-3">Documents</h4>
+                <a asp-controller="Document" asp-action="Upload" class="btn btn-dark w-100">📂 Upload Supporting Documents</a>
             </div>
         </div>
+
     </div>
 
     <div class="mt-4 text-end">

@@ -1,20 +1,26 @@
-﻿@{
-    ViewData["Title"] = "Coordinator Dashboard";
-}
+﻿@model IEnumerable<cmcs.Models.ClaimModel>
 
-<div class="container mt-5">
-    <h2 class="mb-4">Coordinator Dashboard</h2>
+<h2>Coordinator – All Submitted Claims</h2>
 
-    <div class="row g-4">
-        <div class="col-md-6">
-            <div class="card p-4 shadow-sm">
-                <h4>Claim Actions</h4>
-                <a asp-controller="Coordinator" asp-action="PreApprove" class="btn btn-primary w-100">Pre-approve Claims</a>
-            </div>
-        </div>
-    </div>
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Module</th>
+        <th>Total Amount</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
 
-    <div class="mt-4 text-end">
-        <a asp-controller="Account" asp-action="Logout" class="btn btn-secondary">Logout</a>
-    </div>
-</div>
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.LecturerName</td>
+            <td>@item.ModuleName</td>
+            <td>R @item.TotalAmount</td>
+            <td>@item.Status</td>
+            <td>
+                <a class="btn btn-primary" href="/Coordinator/Review/@item.Id">Review</a>
+            </td>
+        </tr>
+    }
+</table>

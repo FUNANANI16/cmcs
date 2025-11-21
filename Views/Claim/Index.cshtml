@@ -1,0 +1,86 @@
+﻿@model List<cmcs.Models.ClaimModel>
+
+@{
+    ViewData["Title"] = "Lecturer Claims Dashboard";
+}
+
+<div class="container mt-5">
+    <h2 class="mb-4">Your Submitted Claims</h2>
+
+    <div class="mb-3">
+        <a asp-controller="Claim" asp-action="Create" class="btn btn-primary">
+            Submit New Claim
+        </a>
+        <a asp-controller="Claim" asp-action="Track" class="btn btn-success">
+            Track Claims
+        </a>
+    </div>
+
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info">
+            You have not submitted any claims yet.
+        </div>
+    }
+    else
+    {
+        <table class="table table-striped table-bordered shadow-sm">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Module</th>
+                    <th>Hours Worked</th>
+                    <th>Hourly Rate</th>
+                    <th>Total Amount</th>
+                    <th>Document</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var claim in Model)
+                {
+                    <tr>
+                        <td>@claim.Id</td>
+                        <td>@claim.ModuleName</td>
+                        <td>@claim.HoursWorked</td>
+                        <td>R @claim.HourlyRate</td>
+                        <td>R @claim.TotalAmount</td>
+                        <td>
+                            @if (!string.IsNullOrEmpty(claim.DocumentPath))
+                            {
+                                <a href="@claim.DocumentPath" target="_blank" class="btn btn-sm btn-info">View</a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">No Document</span>
+                            }
+                        </td>
+                        <td>
+                            @switch (claim.Status)
+                            {
+                                case "Pending":
+                                    <span class="badge bg-warning text-dark">Pending</span>
+                                    break;
+                                case "Approved":
+                                    <span class="badge bg-success">Approved</span>
+                                    break;
+                                case "Rejected":
+                                    <span class="badge bg-danger">Rejected</span>
+                                    break;
+                                default:
+                                    <span class="badge bg-secondary">@claim.Status</span>
+                                    break;
+                            }
+                        </td>
+                        <td>
+                            <a asp-controller="Claim" asp-action="Review" asp-route-id="@claim.Id" class="btn btn-sm btn-primary">
+                                Review
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    }
+</div>

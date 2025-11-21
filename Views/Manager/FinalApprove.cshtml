@@ -1,0 +1,47 @@
+﻿@model IEnumerable<cmcs.Models.ClaimModel>
+
+<h2>Manager Final Approval</h2>
+
+<table class="table table-bordered table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Lecturer</th>
+            <th>Module</th>
+            <th>Total</th>
+            <th>Coordinator Comment</th>
+            <th>Document</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var c in Model)
+        {
+            <tr>
+                <td>@c.Id</td>
+                <td>@c.LecturerName</td>
+                <td>@c.ModuleName</td>
+                <td>R @c.TotalAmount</td>
+                <td>@c.CoordinatorComment</td>
+                <td>
+                    @if (!string.IsNullOrEmpty(c.DocumentPath))
+                    {
+                        <a href="@c.DocumentPath" target="_blank" class="btn btn-sm btn-primary">View</a>
+                    }
+                </td>
+                <td>
+                    <form asp-action="ManagerApprove" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <input type="text" name="comment" class="form-control mb-1" placeholder="Comment" />
+                        <button class="btn btn-success btn-sm">Approve</button>
+                    </form>
+                    <form asp-action="ManagerReject" method="post" class="d-inline">
+                        <input type="hidden" name="id" value="@c.Id" />
+                        <input type="text" name="comment" class="form-control mb-1" placeholder="Comment" />
+                        <button class="btn btn-danger btn-sm">Reject</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -1,19 +1,45 @@
 ﻿using Microsoft.AspNetCore.Mvc;
+using cmcs.Models;
+using System.Linq;
 
 namespace cmcs.Controllers
 {
     public class ManagerController : Controller
     {
-        public IActionResult Index()
+        
+        private static readonly List<ClaimModel> claims = ClaimController.claims;
+
+        public IActionResult FinalApprove()
         {
-            return View();
+            var pendingClaims = claims
+                .Where(c => c.Status == "Approved") // Only coordinator-approved claims
+                .ToList();
+            return View(pendingClaims);
         }
 
-        public IActionResult FinalApprove(int id)
+        [HttpPost]
+        public IActionResult ManagerApprove(int id, string comment)
         {
-            // Placeholder logic for final approval
-            TempData["Message"] = $"Claim {id} finally approved!";
-            return RedirectToAction("Index");
+            var claim = claims.FirstOrDefault(c => c.Id == id);
+            if (claim != null)
+            {
+                claim.Status = "Approved by Manager";
+                claim.ManagerComment = comment;
+            }
+            return RedirectToAction("FinalApprove");
+        }
+
+        [HttpPost]
+        public IActionResult ManagerReject(int id, string comment)
+        {
+            var claim = claims.FirstOrDefault(c => c.Id == id);
+            if (claim != null)
+            {
+                claim.Status = "Rejected by Manager";
+                claim.ManagerComment = comment;
+            }
+            return RedirectToAction("FinalApprove");
         }
     }
 }
+

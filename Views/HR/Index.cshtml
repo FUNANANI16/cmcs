@@ -1,0 +1,35 @@
+﻿@model IEnumerable<cmcs.Models.ClaimModel>
+
+<h2>HR – Claims Ready for Payment</h2>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Lecturer</th>
+            <th>Module</th>
+            <th>Total</th>
+            <th>Document</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.LecturerName</td>
+            <td>@item.ModuleName</td>
+            <td>R @item.TotalAmount</td>
+            <td>
+                @if (!string.IsNullOrEmpty(item.DocumentPath))
+                {
+                    <a href="@item.DocumentPath" target="_blank">View Document</a>
+                }
+            </td>
+            <td>@item.Status</td>
+            <td>
+                <a class="btn btn-primary" href="/HR/Review/@item.Id">Review</a>
+            </td>
+        </tr>
+    }
+</table>

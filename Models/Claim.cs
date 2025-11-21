@@ -27,5 +27,8 @@ namespace cmcs.Models
         public string Status { get; set; } = "Pending";
 
         public DateTime SubmittedAt { get; set; } = DateTime.UtcNow;
+        public string CoordinatorComment { get; set; } // Optional, for display
+        public string ManagerComment { get; set; }     // Optional, filled during final approval
+
     }
 }
